@@ -14,7 +14,14 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.7
-      - run: gradle assembleDebug --no-daemon
+      - name: Build debug APK
+        shell: bash
+        run: gradle assembleDebug --no-daemon --console=plain 2>&1 | tee build.log
+      - name: Tampilkan error kompilasi
+        if: failure()
+        shell: bash
+        run: |
+          grep -E "^e: |error:|Unresolved|Execution failed" build.log | head -20 | sed 's#file:///home/runner/work/[^/]*/[^/]*/##' | while IFS= read -r l; do echo "::error::$l"; done
       - uses: actions/upload-artifact@v4
         with:
           name: LiquidCam-apk
