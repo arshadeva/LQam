@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#000000">
+
+    <androidx.camera.view.PreviewView
+        android:id="@+id/preview" android:layout_width="match_parent" android:layout_height="match_parent"
+        app:scaleType="fillCenter" />
+
+    <View android:id="@+id/focusRing" android:layout_width="72dp" android:layout_height="72dp"
+        android:background="@drawable/focus_ring" android:visibility="gone" />
+
+    <LinearLayout android:id="@+id/topWrap" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="top" android:orientation="vertical">
+        <LinearLayout android:id="@+id/topBar" android:layout_width="match_parent" android:layout_height="52dp"
+            android:layout_margin="16dp" android:background="@drawable/glass_pill"
+            android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="8dp">
+            <ImageView android:id="@+id/btnFlash" android:layout_width="40dp" android:layout_height="40dp"
+                android:padding="9dp" android:src="@drawable/ic_flash" android:contentDescription="Flash" />
+            <Chronometer android:id="@+id/timer" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:gravity="center" android:textColor="#FF3B30"
+                android:textSize="16sp" android:textStyle="bold" android:visibility="invisible" />
+            <ImageView android:id="@+id/btnFlip" android:layout_width="40dp" android:layout_height="40dp"
+                android:padding="9dp" android:src="@drawable/ic_flip" android:contentDescription="Flip" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/bottomWrap" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="bottom" android:gravity="center_horizontal" android:orientation="vertical"
+        android:paddingBottom="24dp">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:background="@drawable/glass_pill" android:orientation="horizontal" android:padding="4dp">
+            <TextView android:id="@+id/z05" style="@style/Chip" android:text="0,5" />
+            <TextView android:id="@+id/z1" style="@style/Chip" android:text="1×" />
+            <TextView android:id="@+id/z2" style="@style/Chip" android:text="2×" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:background="@drawable/glass_pill"
+            android:orientation="horizontal" android:padding="4dp">
+            <TextView android:id="@+id/mPhoto" style="@style/Mode" android:text="FOTO" />
+            <TextView android:id="@+id/mVideo" style="@style/Mode" android:text="VIDEO" />
+            <TextView android:id="@+id/mLive" style="@style/Mode" android:text="LIVE" />
+        </LinearLayout>
+        <FrameLayout android:id="@+id/shutter" android:layout_width="88dp" android:layout_height="88dp"
+            android:layout_marginTop="18dp">
+            <View android:layout_width="88dp" android:layout_height="88dp" android:background="@drawable/shutter_ring" />
+            <View android:id="@+id/shutterInner" android:layout_width="68dp" android:layout_height="68dp"
+                android:layout_gravity="center" android:background="@drawable/inner_white" />
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>
