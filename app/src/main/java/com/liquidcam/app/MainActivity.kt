@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.ContentValues
 import android.content.pm.PackageManager
 import android.graphics.Color
+import android.hardware.camera2.CaptureRequest
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -21,6 +22,8 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.camera.camera2.interop.Camera2Interop
+import androidx.camera.camera2.interop.ExperimentalCamera2Interop
 import androidx.camera.core.*
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.video.*
@@ -123,6 +126,7 @@ class MainActivity : AppCompatActivity() {
         f.addListener({ provider = f.get(); preview.post { bind() } }, executor)
     }
 
+    @OptIn(ExperimentalCamera2Interop::class)
     private fun bind() {
         val p = provider ?: return
         if (recording != null) stopRecording()
@@ -136,7 +140,12 @@ class MainActivity : AppCompatActivity() {
             QualitySelector.fromOrderedList(
                 listOf(Quality.UHD, Quality.FHD, Quality.HD),
                 FallbackStrategy.lowerQualityOrHigherThan(Quality.SD))).build()
-        val vc = VideoCapture.Builder(recorder).setVideoStabilizationEnabled(true).build()
+        val vb = VideoCapture.Builder(recorder)
+        // Stabilizer: EIS (digital) + OIS (optik) lewat Camera2 interop
+        Camera2Interop.Extender(vb)
+            .setCaptureRequestOption(CaptureRequest.CONTROL_VIDEO_STABILIZATION_MODE, CaptureRequest.CONTROL_VIDEO_STABILIZATION_MODE_ON)
+            .setCaptureRequestOption(CaptureRequest.LENS_OPTICAL_STABILIZATION_MODE, CaptureRequest.LENS_OPTICAL_STABILIZATION_MODE_ON)
+        val vc = vb.build()
 
         fun group(vararg u: UseCase): UseCaseGroup {
             val g = UseCaseGroup.Builder().addUseCase(pv)
